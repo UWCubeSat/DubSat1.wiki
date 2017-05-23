@@ -12,6 +12,10 @@ file then includes the search paths to the msp430 support libraries, the project
 root, compiler includes, and dsbase or dsbase-dev. You can find these properties
 under project properties -> build -> MPS430 Compiler -> Include Options.
 
+### [Base Packages](https://github.com/UWCubeSat/DubSat1/wiki/Base-Packages)
+This is code that is not subsystem specific, but serves to support functions that
+may be useful for each subsystem.
+
 ### File Contents
 #### /src
 All of the source code pertaining to all the code deployed on the
@@ -19,3 +23,5 @@ DubSat1 satellite.
 
 #### /ref
 Reference material used during the development of our project
+
+
