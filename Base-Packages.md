@@ -9,7 +9,7 @@ This is the main board support package. It stops the watchdog timer, sets the cl
 This directory contains core packages including 
 #### debugtools
 I don't know what this does.
-#### i2c
+#### [i2c](https://github.com/UWCubeSat/DubSat1/wiki/SPI)
 This is the library for i2c.
 #### uart
 This is the library for UART.
