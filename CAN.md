@@ -18,7 +18,7 @@ uint8_t  |  bitmodify: Modifies a bit
 uint8_t  |  requestToSend: Requests to Send
 uint8_t  |  readStatus: Read a Status
 uint8_t  |  readRXStatus: Read a Receive Status
-void     | setReceiveCallback: Sets the behavior for when a message is Received
+void     | setReceiveCallback: Sets the behavior for when a message is received
 
 ### canInit
 `void canInit()`
