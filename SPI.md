@@ -1,4 +1,4 @@
-# SPI Package
+# DubSat1 SPI Package
 This is the University of Washington CubeSat Club's SPI Library for the MSP430FR5994.
 
 ## Description
