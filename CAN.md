@@ -63,7 +63,7 @@ This method sets the method to run when a the receive buffer is filled with
 data.
 
 #### Parameters:
-__void *ReceiveCallbackArg(uint8_t, uint8_t*): A function pointer to a method
+__void *ReceiveCallbackArg(uint8_t, uint8_t*)__: A function pointer to a method
 that takes in the length of the array and the pointer to the array. 
 
 ##### Wiring:
