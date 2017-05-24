@@ -18,6 +18,7 @@ uint8_t  |  bitmodify: Modifies a bit
 uint8_t  |  requestToSend: Requests to Send
 uint8_t  |  readStatus: Read a Status
 uint8_t  |  readRXStatus: Read a Receive Status
+void     | setReceiveCallback: Sets the behavior for when a message is Received
 
 ### canInit
 `void canInit()`
@@ -54,6 +55,16 @@ want to read from.
 
 __uint8_t* value:__ the pointer to store the value read from the register.
 
+#### setReceiveCallback
+`void setReceiveCallback((void (*ReceiveCallbackArg)(uint8_t, uint8_t*))`
+
+#### Description:
+This method sets the method to run when a the receive buffer is filled with
+data.
+
+#### Parameters:
+__void *ReceiveCallbackArg(uint8_t, uint8_t*): A function pointer to a method
+that takes in the length of the array and the pointer to the array. 
 
 ##### Wiring:
 MSP430FR5994    |    MCP25625  | Name
