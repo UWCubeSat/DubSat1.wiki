@@ -38,6 +38,8 @@ configuration mode, and sets the operation mode to normal mode.
 Initializes the one of the transmit buffers to transmit over
 the CAN bus.
 
+__Returns:__ 0 if success CAN_FAIL if given incorrect bufNum
+
 #### Parameters:
 __uint8_t bufNum:__ The transmit buffer to write to (0-2). 
 
@@ -46,8 +48,6 @@ which values to set for TXBnSIDH, TXBnSIDL, TXBnEID8, TXBnEID0, TXBnDLC
 
 __uint8_t* msg:__ Pointer to an array of length 8 specifying
 the 8 bytes of data to send over CAN.
-
-__Returns:__ 0 if success CAN_FAIL if given incorrect bufNum
 
 ### setRegister
 `uint8_t setRegister(uint8_t address, uint8_t value)`
