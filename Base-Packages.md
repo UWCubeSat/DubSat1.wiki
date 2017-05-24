@@ -1,4 +1,4 @@
-# DubSat1 Base Packages:
+# DubSat1 Base Packages
 This is code that is not subsystem specific, but serves to support functions that may be useful for each subsystem.
 ## Contents:
 ### bsp
