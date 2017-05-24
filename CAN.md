@@ -2,14 +2,18 @@
 This package allows communication over the CAN bus on DUBSAT1.
 
 ## Description
-Describe in high-level how this package works
+A C library for the MSP430FR5994 that communicates with the MCP26525 CAN 
+controller to send messages through a CAN bus.
+
+User will specify CAN frame settings and data with canSend before call
+request to send. 
 
 ## API
 ### methods:
 Type  | Method and Description
 ------------- | -------------
 void  |  canInit: Initializes the CAN controller and transceiver
-uint8_t  |  canTransmit: Transmits on CAN
+uint8_t  |  canSend: Sets up the required registers and requests to send
 uint8_t  |  readRxReg: Reads the Recieve Register
 uint8_t  |  loadTxBuf: Loads the Transmit Buffer
 uint8_t  |  setRegister: Sets a Register
@@ -26,6 +30,22 @@ void     | setReceiveCallback: Sets the behavior for when a message is received
 #### Description:
 This method initializes the MCP25625, finishes operations in
 configuration mode, and sets the operation mode to normal mode.
+
+### canSend
+`uint8_t canSend(uint8_t bufNum, uint8_t* tech, uint8_t* msg)`
+
+#### Description:
+Initializes the one of the transmit buffers to transmit over
+the CAN bus.
+
+#### Parameters:
+__uint8_t bufNum:__ The transmit buffer to write to (0-2). 
+
+__uint8_t* tech:__ Pointer to an array of length 5 specifying 
+which values to set for TXBnSIDH, TXBnSIDL, TXBnEID8, TXBnEID0, TXBnDLC
+
+__uint8_t* msg:__ Pointer to an array of length 8 specifying
+the 8 bytes of data to send over CAN.
 
 ### setRegister
 `uint8_t setRegister(uint8_t address, uint8_t value)`
