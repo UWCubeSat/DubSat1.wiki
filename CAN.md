@@ -67,7 +67,8 @@ __void \*ReceiveCallbackArg(uint8_t, uint8_t\*)__: A function pointer to a metho
 that takes in the length of the array and the pointer to the array. 
 
 ##### Wiring:
-MSP430FR5994    |    MCP25625     | Name
+MSP430FR5994    | MCP25625     | Name
+------------- | ------------- | -------------
 5V              |    5V           | n/a
 P5.2            |    SCK          | CLK
 3V3             |    3V3          | n/a
