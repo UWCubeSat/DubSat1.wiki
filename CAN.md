@@ -68,12 +68,12 @@ that takes in the length of the array and the pointer to the array.
 
 ##### Wiring:
 MSP430FR5994    |    MCP25625     | Name
-5V              |    5V           |
-P5.2            |     SCK         | CLK
-3V3             |     3V3         | 
-GND             |    GND (left)   |     
-P5.0            |    SDI          |    SIMO
-P5.1            |    SDO          |   SOMI
+5V              |    5V           | n/a
+P5.2            |    SCK          | CLK
+3V3             |    3V3          | n/a
+GND             |    GND (left)   | n/a    
+P5.0            |    SDI          | SIMO
+P5.1            |    SDO          | SOMI
 P8.0            |    CS           |
 
 
