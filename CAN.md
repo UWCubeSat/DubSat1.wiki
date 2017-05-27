@@ -1,4 +1,4 @@
-# DubSat1 CAN Package [OUT OF DATE]
+# DubSat1 CAN Package 
 This package allows communication over the CAN bus on DUBSAT1.
 
 ## Description
@@ -98,7 +98,7 @@ GND             |    GND (left)   | n/a
 P5.0            |    SDI          | SIMO
 P5.1            |    SDO          | SOMI
 P8.0            |    CS           |
-
+P1.4            |    INT          | Interrupt Pin
 
 
 #### Transmit and Receieve Interrupts
