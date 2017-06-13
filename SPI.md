@@ -62,7 +62,8 @@ IMPORTANT: THE pRxBuf MUST BE AT LEAST *num* BYTES
 __size_t num:__ Size of the transmit buffer in bytes.
 
 __uint8_t* csPins:__ The CS pin you want to go low for transmit.
-0x01 for CS1, 0x02 for CS2, and 0x04 for CS3.
+CS_1 (or 0x01) for CS1, CS_2 (or 0x02) for CS2, and CS_3 (or 0x04)
+for CS3.
 
 ## Code example [OBSOLETE]
 This is example code that transmits 2 bytes, 0xFA and
