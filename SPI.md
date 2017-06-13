@@ -15,22 +15,29 @@ Type  | Method and Description
 void  |  spiInit: Initializes the SPI bus
 void  |  spiTransceive: reads/writes to/from SPI bus using buffers
 
-
+### spiInit
+`void spiInit(uint8_t csPins)`
  
 #### Description:
 This method initializes the SPI bus using eUSCI B1
+
+#### Parameters:
+__uint8_t* csPins:__ The CS pins you want to enable. 0x01 for CS1,
+0x02 for CS2, and 0x04 for CS3, or a bitwise OR combination for
+any combination of them.
 
 __Pins:__
 * P5.0: UCB1SIMO
 * P5.1: UCB1SOMI
 * P5.2: UCB1CLK
-* P8.x: CS (Set by client)
+* P5.3, P4.4, P4.5: CS1, CS2, CS3 respectively
 
 #### Parameters:
 __uint16_t csPin:__ Which CS Pins will you be using (8.x) where x is csPin bit.
 You should pass BIT0 | BIT1 | BIT2... for 8.0, 8.1 and 8.2...
+
 ### spiTransceive
-`void spiTransceive(uint8_t *pTxBuf, uint8_t *pRxBuf, size_t num, uint16_t csPin)`
+`void spiTransceive(uint8_t *pTxBuf, uint8_t *pRxBuf, size_t num, uint8_t csPin)`
 
 #### Description:
 This method writes *num* bytes from a buffer *pTxBuf* to the
@@ -59,8 +66,8 @@ IMPORTANT: THE pRxBuf MUST BE AT LEAST *num* BYTES
 
 __size_t num:__ Size of the transmit buffer in bytes.
 
-__uint16_t csPin:__ Which CS Pin (8.x) where x is csPin bit. You should
-pass BIT0, BIT1, BIT2... for 8.0, 8.1 and 8.2... for CS
+__uint8_t* csPins:__ The CS pin you want to go low for transmit.
+0x01 for CS1, 0x02 for CS2, and 0x04 for CS3.
 
 ## Code example [OBSOLETE]
 This is example code that transmits 2 bytes, 0xFA and
