@@ -19,13 +19,7 @@ void  |  spiTransceive: reads/writes to/from SPI bus using buffers
 `void spiInit(uint8_t csPins)`
  
 #### Description:
-This method initializes the SPI bus using eUSCI B1
-
-#### Parameters:
-__uint8_t* csPins:__ The CS pins you want to enable. 0x01 for CS1,
-0x02 for CS2, and 0x04 for CS3, or a bitwise OR combination for
-any combination of them.
-
+This method initializes the SPI bus using eUSCI B1 using pins:
 __Pins:__
 * P5.0: UCB1SIMO
 * P5.1: UCB1SOMI
@@ -33,8 +27,9 @@ __Pins:__
 * P5.3, P4.4, P4.5: CS1, CS2, CS3 respectively
 
 #### Parameters:
-__uint16_t csPin:__ Which CS Pins will you be using (8.x) where x is csPin bit.
-You should pass BIT0 | BIT1 | BIT2... for 8.0, 8.1 and 8.2...
+__uint8_t* csPins:__ The CS pins you want to enable. CS_1 (or 0x01) for CS1,
+CS_2 (or 0x02) for CS2, and CS_3 (or 0x04) for CS3, or a bitwise OR combination
+for any combination of them.
 
 ### spiTransceive
 `void spiTransceive(uint8_t *pTxBuf, uint8_t *pRxBuf, size_t num, uint8_t csPin)`
