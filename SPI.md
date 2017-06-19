@@ -65,7 +65,7 @@ __uint8_t* csPins:__ The CS pin you want to go low for transmit.
 CS_1 (or 0x01) for CS1, CS_2 (or 0x02) for CS2, and CS_3 (or 0x04)
 for CS3.
 
-## Code example [OBSOLETE]
+## Code example
 This is example code that transmits 2 bytes, 0xFA and
 0xCE from the transmit buffer, and receives them at
 testRXData
@@ -80,7 +80,7 @@ uint8_t rxData[2];
 //Disable high impedence mode, whatever that is... Now I know!
 PM5CTL0 &= ~LOCKLPM5;
 //Initialize the SPI Library
-spiInit(BIT0);
+spiInit(CS_3);
 //Transmit 2 bytes, fill rxData with the stuff it gets back.
-spiTransceive(txData, rxData, 2, BIT0);
+spiTransceive(txData, rxData, 2, CS_3);
 ```
