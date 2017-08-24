@@ -1,6 +1,6 @@
 # DubSat1 CAN Package 
 This package allows communication over the CAN bus on DUBSAT1.
-*People on subsystems should use the CAN Wrapper package instead.*
+**People on subsystems should use the CAN Wrapper package instead.**
 
 ## Description
 A C library for the MSP430FR5994 that communicates with the MCP26525 CAN 
