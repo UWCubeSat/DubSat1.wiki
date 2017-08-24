@@ -3,7 +3,7 @@ This package allows communication over the CAN bus on DUBSAT1.
 
 ## Description
 A C library for the MSP430FR5994 that communicates with the MCP26525 CAN 
-controller to send messages through a CAN bus.
+controller to send messages through a CAN bus. (Now abstracted by the canWrap API)
 
 User will specify CAN frame settings and data with canSend before call
 request to send. 
