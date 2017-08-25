@@ -10,7 +10,11 @@ need to have a deep understanding of CAN to understand it.
 ### structures:
 
 #### CANPacket
-
+`struct CANPacket {
+   uint32_t id;
+   uint8_t data[8];
+};
+`
 ### methods:
 Type  | Method and Description
 ------------- | -------------
@@ -95,26 +99,3 @@ data.
 #### Parameters:
 __void \*ReceiveCallbackArg(uint8_t, uint8_t\*)__: A function pointer to a method
 that takes in the length of the array and the pointer to the array. 
-
-## Wiring:
-MSP430FR5994    | MCP25625     | Name
-------------- | ------------- | -------------
-5V              |    5V           | n/a
-P5.6            |    SCK          | CLK
-3V3             |    3V3          | n/a
-GND             |    GND (left)   | n/a    
-P5.4            |    SDI          | SIMO
-P5.5            |    SDO          | SOMI
-P2.4            |    CS_1         | 
-P5.7            |    INT          | Interrupt Pin
-
-
-#### Transmit and Receieve Interrupts
-MCP25625 Datasheet pg 26
-CANINTE (Interrupt Enable pg 49)
-CANINTF (Interrupt Flag pg 50)
-- When transmit interrupt is enabled (TXnIE in CANINTE reg) an interrupt will
-  be generated on the INT pin once the associated transmit buffer becomes empty.
-  
- Questions: It says it sets the PIN, which means is that physically detected or detected
- in software?
