@@ -97,6 +97,16 @@ data.
 __void \*ReceiveCallbackArg(uint8_t, uint8_t\*)__: A function pointer to a method
 that takes in the length of the array and the pointer to the array. 
 
+### setTheFilter
+`void setFilter(uint8_t address, uint32_t value);`
+
+#### Description:
+This method sets a receive mask or filter.
+
+#### Parameters:
+__uint8_t address__: The address of the mask or filter to set. Can be CAN_MASK_0, CAN_MASK_1,
+CAN_FILTER_0, CAN_FILTER_1, CAN_FILTER_2, CAN_FILTER_3, CAN_FILTER_4, or CAN_FILTER_5
+
 ## Wiring:
 MSP430FR5994    | MCP25625     | Name
 ------------- | ------------- | -------------
