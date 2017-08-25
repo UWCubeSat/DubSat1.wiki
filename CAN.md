@@ -101,13 +101,13 @@ that takes in the length of the array and the pointer to the array.
 MSP430FR5994    | MCP25625     | Name
 ------------- | ------------- | -------------
 5V              |    5V           | n/a
-P5.2            |    SCK          | CLK
+P5.6            |    SCK          | CLK
 3V3             |    3V3          | n/a
 GND             |    GND (left)   | n/a    
-P5.0            |    SDI          | SIMO
-P5.1            |    SDO          | SOMI
-P8.0            |    CS           |
-P1.4            |    INT          | Interrupt Pin
+P5.4            |    SDI          | SIMO
+P5.5            |    SDO          | SOMI
+P2.4            |    CS_1         | 
+P5.7            |    INT          | Interrupt Pin
 
 
 #### Transmit and Receieve Interrupts
