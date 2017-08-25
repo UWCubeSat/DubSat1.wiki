@@ -10,11 +10,12 @@ need to have a deep understanding of CAN to understand it.
 ### structures:
 
 #### CANPacket
-`struct CANPacket {
+```c
+struct CANPacket {
    uint32_t id;
    uint8_t data[8];
 };
-`
+```
 ### methods:
 Type  | Method and Description
 ------------- | -------------
