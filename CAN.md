@@ -75,11 +75,22 @@ want to read from.
 
 __uint8_t* value:__ the pointer to store the value read from the register.
 
-#### setReceiveCallback
-`void setReceiveCallback((void (*ReceiveCallbackArg)(uint8_t, uint8_t*))`
+### setReceiveCallback0
+`void setReceiveCallback0((void (*ReceiveCallbackArg)(uint8_t, uint8_t*))`
 
 #### Description:
-This method sets the method to run when a the receive buffer is filled with
+This method sets the method to run when a the receive 0 buffer is filled with
+data.
+
+#### Parameters:
+__void \*ReceiveCallbackArg(uint8_t, uint8_t\*)__: A function pointer to a method
+that takes in the length of the array and the pointer to the array. 
+
+### setReceiveCallback1
+`void setReceiveCallback1((void (*ReceiveCallbackArg)(uint8_t, uint8_t*))`
+
+#### Description:
+This method sets the method to run when a the receive 1 buffer is filled with
 data.
 
 #### Parameters:
