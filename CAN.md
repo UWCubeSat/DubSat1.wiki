@@ -107,6 +107,9 @@ This method sets a receive mask or filter.
 __uint8_t address__: The address of the mask or filter to set. Can be CAN_MASK_0, CAN_MASK_1,
 CAN_FILTER_0, CAN_FILTER_1, CAN_FILTER_2, CAN_FILTER_3, CAN_FILTER_4, or CAN_FILTER_5
 
+__uint32_t value__: The value of the filter, each bit in the 29 LSBs corresponding to the ID bits
+in the CAN Packet.
+
 ## Wiring:
 MSP430FR5994    | MCP25625     | Name
 ------------- | ------------- | -------------
