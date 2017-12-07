@@ -27,77 +27,58 @@ void                 |  loadTxBuf: Loads the Transmit Buffer
 struct CANPacket *   |  setRegister: Sets a Register
 void uint16_t *      | setReceiveCallback: Sets the behavior for when a message is received
 
-### canInit
-`void canInit()`
+### canPacketInit
+`void canWrapInit();`
 
 #### Description:
-This method initializes the MCP25625, finishes operations in
-configuration mode, and sets the operation mode to normal mode.
+This method initializes the MCP25625 and sets up the callback api. This is the first method to call
+to use the CAN Wrapper API.
 
-### canSend
-`uint8_t canSend(uint8_t bufNum, uint8_t* tech, uint8_t* msg)`
+### canSendPacket
+`void canSendPacket(CANPacket *packet);`
 
 #### Description:
-Initializes the one of the transmit buffers to transmit over
-the CAN bus.
-
-__Returns:__ 0 if success CAN_FAIL if given incorrect bufNum
+Sends a CANPacket over the CAN Bus.
 
 #### Parameters:
-__uint8_t bufNum:__ The transmit buffer to write to (0-2). 
+__CANPacket *packet:__ The CAN Packet to send.
 
-__uint8_t* tech:__ Pointer to an array of length 5 specifying 
-which values to set for TXBnSIDH, TXBnSIDL, TXBnEID8, TXBnEID0, TXBnDLC
-
-__uint8_t* msg:__ Pointer to an array of length 8 specifying
-the 8 bytes of data to send over CAN.
-
-### setRegister
-`uint8_t setRegister(uint8_t address, uint8_t value)`
+### setCANPacketRXCallback
+`void setCANPacketRxCallback(void (*ReceiveCallbackArg)(CANPacket *packet));`
 
 #### Description:
-This method writes a register to the MCP25625.
-
-__Returns:__ 0
+This method changes the Rx Callback function pointer when you receive a new packet
+over CAN.
 
 #### Parameters:
-__uint8_t address:__ the address of the register on the MCP25625 you
-want to write to.
+__(function pointer):__ the function that you want called when a packet is received.
+This function needs to take in a CAN Packet pointer. This is the pointer to the packet
+that was received.
 
-__uint8_t value:__ the value to set the register on the MCP25625.
-
-### readRegister
-`uint8_t readRegister(uint8_t address, uint8_t* value)`
+### encodePacketType
+`encodePacketType(PacketType *input, CANPacket* output)`
 
 #### Description:
-This method reads a register from the MCP25625.
-
-__Returns:__ 0
+encodePacketType (replacing PacketType for any DBC packet type) is a function that
+will convert the abstract signal with values that you understand into the bits
+that will actually get sent over the CAN bus to be sent. You must initialize a
+pointer to the CANPacket you want encodePacketType to populate.
 
 #### Parameters:
-__uint8_t address:__ the address of the register on the MCP25625 you
-want to read from.
+__PacketType* input:__ the packet you want to encode of PacketType
 
-__uint8_t* value:__ the pointer to store the value read from the register.
+__CANPacket* output:__ the CANPacket you want the encode function to encode into.
 
-### setReceiveCallback0
-`void setReceiveCallback0((void (*ReceiveCallbackArg)(uint8_t, uint8_t*))`
+### decodePacketType
+`encodePacketType(CANPacket *input, PacketType* output)`
 
 #### Description:
-This method sets the method to run when a the receive 0 buffer is filled with
-data.
+decodePacketType (replacing PacketType for any DBC packet type) is a function that
+will convert the representation the bits that will actually get sent over the CAN
+bus of the signal to values that you would actually understand. You must initialize a
+pointer to the PacketType you want decodePacketType to populate.
 
 #### Parameters:
-__void \*ReceiveCallbackArg(uint8_t, uint8_t\*)__: A function pointer to a method
-that takes in the length of the array and the pointer to the array. 
+__CANPacket* input:__ the packet you want to decode.
 
-### setReceiveCallback1
-`void setReceiveCallback1((void (*ReceiveCallbackArg)(uint8_t, uint8_t*))`
-
-#### Description:
-This method sets the method to run when a the receive 1 buffer is filled with
-data.
-
-#### Parameters:
-__void \*ReceiveCallbackArg(uint8_t, uint8_t\*)__: A function pointer to a method
-that takes in the length of the array and the pointer to the array. 
+__PacketType* output:__ the packet you want the decode function to decode into.
