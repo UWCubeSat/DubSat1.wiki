@@ -2,8 +2,7 @@
 This package allows communication over the CAN bus on DUBSAT1 in an un-intimidating manner.
 
 ## Description
-A C library for interacting with CAN packets in an abstract manner, so subsystems do not
-need to have a deep understanding of CAN to understand it.
+A C library for interacting with CAN packets in an abstract manner.
 
 ## API
 
@@ -11,10 +10,12 @@ need to have a deep understanding of CAN to understand it.
 
 #### CANPacket
 ```c
-struct CANPacket {
-   uint32_t id;
-   uint8_t data[8];
-};
+typedef struct CANPacket {
+   uint32_t id; // Actual physical ID of the packet
+   uint8_t data[8]; // Data
+   uint8_t bufferNum; // Only applicable for Rx, which buffer it landed in
+   uint8_t length; // Only applies to sending packets. We don't know how long incoming packets are.
+} CANPacket;
 ```
 ### methods:
 Type  | Method and Description
