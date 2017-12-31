@@ -4,6 +4,31 @@ This package allows communication over the CAN bus on DUBSAT1 in an un-intimidat
 ## Description
 A C library for interacting with CAN packets in an abstract manner.
 
+## Usage
+
+### Code Generation
+To generate the c code in these packages, there is a python script in teams/cdh/CANExperiments/CANHeaderTest.py
+The script takes one argument, the DBC file to ingest, and spits out 3 files in the CodeGenOutput,
+headerCode, mainCode and macros. Those files can be copied and pasted into the corresponding parts of the
+CANWrapper code. If this doesn't make sense after looking at the c codegen, ask for help, as doing this incorrectly can break a lot of stuff.
+ 
+### Implementing CANWrap
+
+#### Sending a packet
+
+```c
+    // Create a PacketType struct (PacketType being a CANWrap autogen struct)
+    PacketType packetType = {0};
+    // Create a CAN Packet (This will contain the actual bits for CAN to send)
+    CANPacket packet = {0};
+    // Put in an abstract parameter (encode function will convert this into the correct bits to send)
+    packetType.NormalSignedInt = 4;
+    encodePacketType(&packetType,&packet);
+    canSendPacket(&packet);
+```
+
+#### Receiving a callback.
+
 ## API
 
 ### structures:
