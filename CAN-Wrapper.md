@@ -21,10 +21,23 @@ CANWrapper code. If this doesn't make sense after looking at the c codegen, ask 
     PacketType packetType = {0};
     // Create a CAN Packet (This will contain the actual bits for CAN to send)
     CANPacket packet = {0};
-    // Put in an abstract parameter (encode function will convert this into the correct bits to send)
+    // Put in an abstract parameter
     packetType.NormalSignedInt = 4;
+    // The encode function will convert the abstract parameters into the correct bits to send
     encodePacketType(&packetType,&packet);
     canSendPacket(&packet);
+```
+### Setting a callback
+
+```c
+    // The callback function is a void function that takes a pointer to CANPacket.
+    void callbackFunction(CANPacket *packet){
+        // Do what you want with the packet.
+        // If you need to decode a packet from a DBC File you can use the function decodePacketType().
+        // More details on that are below.
+    }
+    // Set the callback function
+    setCANPacketRxCallback(callbackFunction);
 ```
 
 #### Receiving a callback.
