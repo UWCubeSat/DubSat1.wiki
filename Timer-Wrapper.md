@@ -70,6 +70,8 @@ There are lots of devils lurking in the details about these, but in general, a c
 
 Functions for #1, #3, and #5 could easily be the exact same between the two timer APIs, but it's not critical that that be so.  Functions for #2 and #4 would almost certainly differ, and more details are provided below.
 
+One interesting option to consider is whether to provide a way for users to indicate whether a timer is "single-shot" or "repeating" - i.e. whether the timer should keep going for another duration.  There are a number of places where this would be useful.  It would introduce another parameter into the initialization function.
+
 ## Polling-Based Timer
 Once the polling timer has been initialized as such (see above), the idea is that the user code is saying that they will check back in with the timer polling API at whatever rate they want, and would like to be told each time they check in whether the time has elapsed or not.  Note that this requires very little interrupt handling for the timer's internals (pretty much just watching for rollover on the timer register(s) in use).  Even more importantly, it says that in most cases, the biggest delay in being notified will be on the user code side.  However, the test case should be user code, using the timer API to poll in a tight loop where they do nothing else.  That is the scenario to compare against the acceptable error range listed above, i.e.:
 
@@ -79,6 +81,16 @@ Once the polling timer has been initialized as such (see above), the idea is tha
             break;
     }
 
+The test would then place this "busy-wait" in a larger loop that flashes an output pin, that can in turn be used to determine the accuracy of the timing.
 
+The singleshot vs. repeat behavior for the polling API could be implemented by having the timerDurElapsed() (or whatever it's called) function return an integer that is the number of times the duration has elapsed since it was last queried.  This would be a nice feature, to be able to detect by users when their loop is running too slowly to actually snag all the individual durations.
+
+## Callback-Based Timer
+This is the solution for users who want to be sure they are notified IMMEDIATELY upon the duration elapsed, and hence why the acceptable error and resolution bounds are more stringent than the polling API.  When a timer is running in this mode, interrupts are used both for monitoring clock register roll-over (as in the polling method), but also an interrupt when the capture-compare register (CCR) on the timer "goes off", indicating that it's time to notify the user.  Note that the timer is only looking at the CCR register after the the full rollovers have occurred for a given duration (i.e. if the user wants a duration that equates to 2.5 "register's worth" of ticks, then two rollovers must go by before putting the "stop value" in the CCR for that last tick-up.
+
+The callback should be implemented with a function pointer.  The syntax for function pointers in C is somewhat obnoxious, but there are examples both in our code (e.g. see debugtools.c/.h) and in every C reference.  Make the callback signature (the arguments that get passed back to the user) as small as possible - maybe just a handle that identifies which timer is giving the callback.  You will be calling their function on an "interrupt thread", so it's important everything moves as fast as possible.
+
+## Naming 
+The DS-1 project doesn't unfortunately have hard and fast rules around naming functions, variables, enums, and the like, but at least one pattern that has emerged is that entities that are grouped together (like the I2C functions and data structures, or the UART functions and data structures) have a leading, lower-case "tag" at the front of all those names, like "i2cInit()".  For the timers, please use "timerXxxYyy()" for all the public functions that users will use. Functions that are internal to the timer implementation can be named whatever you want, but be sure they are pre-pended with FILE_STATIC (which ends up equating to the C keyword 'static') so that nobody can get to them outside of the timers.c/.h file.
 
 
