@@ -9,7 +9,6 @@ This does not cover how to read CAN packets with COSMOS or how to write test scr
 - Ability to deploy code to a MSP430
   - Code Composer Studio
   - MSP430 compiler
-- Windows. Other operating systems should work, but our COSMOS configuration assumes Windows.
 
 ## Installation
 
@@ -17,7 +16,7 @@ First [install COSMOS](http://cosmosrb.com/docs/installation/).
 
 Clone [DS1Ops](https://github.com/UWCubeSat/DS1Ops), our repo for DubSat1 integration and operations.
 
-At the command line, navigate to our project at `DS1Ops/COSMOS/flatsat` and use `bundle install` to ensure you have everything you need to run our COSMOS configuration. This may first require installing bundler (`gem install bundler`) and possibly deleting `Gemfile.lock`. (This part of the wiki is incomplete. Yell at someone who knows COSMOS if you need help and please expand this section if you figure it out.)
+At the command line, navigate to our project at `DS1Ops/COSMOS/flatsat` and use `bundle install` to ensure you have everything you need to run our COSMOS configuration. This may first require installing bundler (`gem install bundler`) or adding COSMOS to your environment variables. (This part of the wiki is incomplete. Yell at someone who knows COSMOS if you need help and please expand this section if you figure it out.)
 
 ## Reading telemetry
 
