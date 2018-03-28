@@ -32,6 +32,6 @@ debugPrintF("value: %u", 123); // output is "value: " (123 is missing!)
 
 Right click the project and navigate to Properties -> Build -> MSP430 Compiler -> Advanced Options -> Language Options.
 
-Set the level of printf/scanf support to full.
+Set the level of printf/scanf support to full (warning: full printf support can increase stack usage, leading to the stack overflow problem above).
 
 ![](https://i.imgur.com/thhn5ee.png)
