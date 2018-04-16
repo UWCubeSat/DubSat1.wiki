@@ -4,14 +4,44 @@ This package allows communication over the CAN bus on DUBSAT1 in an un-intimidat
 ## Description
 A C library for interacting with CAN packets in an abstract manner.
 
+## Schema
+The documentation for the values used for the CAN packets under this schema is available here: https://bit.ly/2qzM1VX
+
+And the actual database containing the actual frames and signals in our protocol is in teams/cdh/CAN/CANDB-MASTER-DS1.dbc
+
+The description of the schema is below.
+
+### IDs
+Due to the limited capability of MCP 2515 filters, we must have a mini-protocol on top of the CAN IDs to designate certain bits for different functions in the CAN ids:
+
+ID Bits (Counting from LSB)  | Description
+------------- | -------------
+24-28         |  Priority Bits: These give priorities for packets for the purpose of arbitration.
+20-22         |  Ground Class: This categorizes packets for the purpose of COM1 filtering.
+19-16         |  MSP Category: This categorizes packets for the purpose of MSP filtering.
+9-0           |  Abstract Packet ID: We assign these arbitrarily to packets.
+
+#### Priority Bits:
+CAN uses IDs for arbitration. If two packets are trying to be sent at the same time, the one with a lower id will win arbitration and get sent. The one with the higher ID will wait until the lower ID packet is done transmitting. We use the MSBs of the ID as a way to explicitly class which packets should have priority over other packets. Packets with an MSB of 0 will be accepted by all MSPs.
+
+#### Ground Class:
+These bits are important for COM1. They signify what kind of data packets are for the purpose of downlinking. The "classes" sheet of the schema spreadsheet (linked above) has the most current COM1 classes, **their corresponding id numbers** and descriptions. At the time of writing there are four classes, gnd_none, gnd_realtime, gnd_health, gnd_wod, and gnd_rahs. Realtime being packets so important they should always be downlinked, health being high importance packets about the state of our satellite, wod being whole-orbit-data, and rahs being downlink packets for the RAHS camera.
+
+#### MSP Category:
+These bits are for the MSP filters. To avoid (mostly ADCS traffic) hogging clock cycles of the MSP, we can put MCP25625 filters on each packet so the MSP only gets interrupted on packets that are important to it. MSPs can subscribe to 4-5 of these categories automatically through the can wrapper (documentation on how to do this automatically has not yet been written.)
+
+#### Abstract Packet ID:
+We assign every kind of packet we can send its own id, to prevent CAN ID collisions (which are not good in CAN)
+
+### Data fields
+The fields follow the Vector CAN dbc file format, and the frames and signals correspond 1:1 to the master DBC file in teams/cdh/CAN/CANDB-MASTER-DS1.dbc
+
 ## Usage
 
 ### Code Generation
-To generate the c code in these packages, there is a python script in teams/cdh/CANExperiments/CANHeaderTest.py
-The script takes one argument, the DBC file to ingest, and spits out 3 files in the CodeGenOutput,
-headerCode, mainCode and macros. Those files can be copied and pasted into the corresponding parts of the
-CANWrapper code. If this doesn't make sense after looking at the c codegen, ask for help, as doing this incorrectly can break a lot of stuff.
- 
+To generate the c code in these packages, there is a python3 script in teams/cdh/CANExperiments/CANHeaderTest.py
+The script takes one argument, the DBC file to ingest (for our master DBC File, teams/cdh/CAN/CANDB-MASTER-DS1.dbc), and spits out 3 files in the CodeGenOutput folder in your wokring directory, headerCode, mainCode and macros. Those files can be copied and pasted into the corresponding parts of the CANWrapper code. If this doesn't make sense after looking at the c codegen, ask for help, as doing this incorrectly can break a lot of stuff.
+
 ### Implementing CANWrap
 
 #### Sending a packet
