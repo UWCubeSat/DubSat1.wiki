@@ -1,0 +1,69 @@
+# David's Roll Call Library
+First, it is probably a good idea to include the library itself:
+```
+#include "interfaces/rollcall.h"
+```
+Now it's time to get to work!
+
+First, we should declare the functions which will populate the rollcall packets. These functions should take a canPacket to fill, and return nothing.
+```
+FILE_STATIC void rcPopulate1(CANPacket *out);
+FILE_STATIC void rcPopulate2(CANPacket *out);
+FILE_STATIC void rcPopulate3(CANPacket *out);
+```
+Here's what a function would kind of look like.
+```
+void rcPopulate1(CANPacket *out)
+{
+    rc_adcs_sp_1 rc;
+    rc.rc_adcs_sp_1_reset_count = bspGetResetCount();
+    rc.rc_adcs_sp_1_sysrstiv = SYSRSTIV;
+    rc.rc_adcs_sp_1_temp_avg = aggVec_avg_f(&rc_temp);
+    rc.rc_adcs_sp_1_temp_max = aggVec_max_f(&rc_temp);
+    rc.rc_adcs_sp_1_temp_min = aggVec_min_f(&rc_temp);
+    aggVec_reset((aggVec *) &rc_temp);
+    encoderc_adcs_sp_1(&rc, out);
+}
+```
+Then we create an array which contains these functions
+```
+FILE_STATIC const rollcall_fn rollcallFunctions[] =
+{
+ rcPopulate1, rcPopulate2, rcPopulate3
+};
+```
+Initialize the rollcall library with the array of functions, and the number of functions contained.
+```
+rollcallInit(rollcallFunctions, sizeof(rollcallFunctions) / sizeof(rollcall_fn));
+```
+Then in order to actually send all those packets you want to send.
+```
+rollcallUpdate();
+```
+
+
+# Emory's Agglib
+First include the library.
+```
+#include "core/agglib.h"
+```
+create our aggregate struct.
+```
+FILE_STATIC aggVec_f rc_temp;
+```
+intialize the struct
+```
+aggVec_init_f(&rc_temp);
+```
+Add something to the aggregate struct
+```
+aggVec_push_f(&rc_temp, (hseg.inttemp + 273.15f) * 10);
+```
+And then we can get the average, maximum and minimum
+```
+aggVec_avg_f(&rc_temp);
+aggVec_max_f(&rc_temp);
+aggVec_min_f(&rc_temp);
+```
+
+
