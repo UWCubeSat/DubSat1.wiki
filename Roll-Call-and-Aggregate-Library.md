@@ -40,8 +40,14 @@ Then in order to actually send all those packets you want to send.
 ```
 rollcallUpdate();
 ```
-
-
+## MOST IMPORTANTLY
+Don't forget this in your can callback!!
+```
+if(packet->id == CAN_ID_CMD_ROLLCALL)
+    {
+        rollcallStart();
+    }
+```
 # Emory's Agglib
 First include the library.
 ```
