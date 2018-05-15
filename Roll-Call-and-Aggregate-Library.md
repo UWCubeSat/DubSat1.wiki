@@ -18,9 +18,9 @@ void rcPopulate1(CANPacket *out)
     rc_adcs_sp_1 rc;
     rc.rc_adcs_sp_1_reset_count = bspGetResetCount();
     rc.rc_adcs_sp_1_sysrstiv = SYSRSTIV;
-    rc.rc_adcs_sp_1_temp_avg = aggVec_avg_i_i(&rc_temp);
-    rc.rc_adcs_sp_1_temp_max = aggVec_max_i(&rc_temp);
-    rc.rc_adcs_sp_1_temp_min = aggVec_min_i(&rc_temp);
+    rc.rc_adcs_sp_1_temp_avg = 2732+((uint16_t)(10*aggVec_avg_f(&rc_temp)));
+    rc.rc_adcs_sp_1_temp_max = 2732+((uint16_t)(10*aggVec_max_f(&rc_temp)));
+    rc.rc_adcs_sp_1_temp_min = 2732+((uint16_t)(10*aggVec_min_f(&rc_temp)));
     aggVec_reset((aggVec *) &rc_temp);
     encoderc_adcs_sp_1(&rc, out);
 }
@@ -36,11 +36,10 @@ Initialize the rollcall library with the array of functions, and the number of f
 ```
 rollcallInit(rollcallFunctions, sizeof(rollcallFunctions) / sizeof(rollcall_fn));
 ```
-Then in order to actually send all those packets you want to send:
+Then in order to actually send all those packets you want to send.
 ```
 rollcallUpdate();
 ```
-It's possible (likely even) that not all rollcall packets will be sent in one call to rollcallUpdate. Repeatedly call rollcallUpdate and they will all be sent eventually, assuming the CAN bus is not perpetually busy.
 ## MOST IMPORTANTLY
 Don't forget this in your can callback!!
 ```
