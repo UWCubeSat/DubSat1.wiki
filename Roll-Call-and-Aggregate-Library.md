@@ -85,4 +85,4 @@ After getting all the aggregates, you may want to reset them all with
 aggVec_reset((aggVec *) &rc_temp);
 ```
 Note this requires a cast to `aggVec*`.
-You can also selectively cast specific aggregates using the `aggVec_as_reset` (resets average and sum), `aggVec_max_reset`, and `aggVec_min_reset` functions.
+You can also selectively reset specific aggregates using the `aggVec_as_reset` (resets average and sum), `aggVec_max_reset`, and `aggVec_min_reset` functions.
