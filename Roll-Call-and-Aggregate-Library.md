@@ -53,9 +53,16 @@ First include the library.
 ```
 #include "core/agglib.h"
 ```
+
 create our aggregate struct.
 ```
 FILE_STATIC aggVec_f rc_temp;
+```
+### MAKE SURE YOU GET YOUR TYPES RIGHT!!!! 
+```
+for doubles : aggVec_init_d
+for floats : aggVec_init_f
+for ints : aggVec_init_i
 ```
 intialize the struct
 ```
