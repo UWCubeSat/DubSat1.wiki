@@ -40,6 +40,8 @@ Then in order to actually send all those packets you want to send.
 ```
 rollcallUpdate();
 ```
+`rollcallUpdate` returns the number of packets that are not yet sent. It's likely that not all rollcall packets will be sent in one call to `rollcallUpdate`. Keep calling `rollcallUpdate` in your while loop (and _not_ in the CAN callback) to eventually send all the packets.
+
 ## MOST IMPORTANTLY
 Don't forget this in your can callback!!
 ```
