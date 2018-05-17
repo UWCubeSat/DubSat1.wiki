@@ -60,7 +60,7 @@ create our aggregate struct.
 ```C
 FILE_STATIC aggVec_f rc_temp;
 ```
-### MAKE SURE YOU GET YOUR TYPES RIGHT!!!! 
+### ALWAYS INIT BEFORE PUSHING AND MAKE SURE YOU GET YOUR TYPES RIGHT!!!! 
 ```C
 for doubles : aggVec_init_d
 for floats : aggVec_init_f
