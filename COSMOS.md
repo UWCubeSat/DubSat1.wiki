@@ -1,6 +1,6 @@
 # Dubsat1 and COSMOS
 
-Dubsat1 uses [COSMOS](http://cosmosrb.com/) to monitor backchannel telemetry, run tests, and read CAN packets (soon). This shows how to read and write backchannel telemetry as well as process commands.
+Dubsat1 uses [COSMOS](http://cosmosrb.com/) to monitor backchannel telemetry, run tests, and read CAN packets. This shows how to read and write backchannel telemetry as well as process commands.
 
 This does not cover how to read CAN packets with COSMOS or how to write test scripts.
 
@@ -36,7 +36,7 @@ Select the "Tlm Packets" tab to verify packets are coming in. Click the "View in
 
 Each MSP430 on the satellite will have both a corresponding module under `ssmods` in our Dubsat1 repo and a *target* in our DS1Ops repo. A target is required to send telemetry and process commands.
 
-First check if your module's target already exists in `DS1Ops/COSMOS/flatsat/config/targets`. If not, copy and paste the "TEMPLATE" folder and rename it to have the module's name (as it appears in the `ssmods` folder). Then, do a find-and-replace from "TEMPLATE" to the module's name for every file in the folder (and its sub-folders). In `cmd_tlm/shared_cmd.txt`, change `expmod` from 0 to the module ID as it appears in [`systeminfo.h`](https://github.com/UWCubeSat/DubSat1/blob/master/src/dsbase/interfaces/systeminfo.h).
+First check if your module's target already exists in `DS1Ops/COSMOS/flatsat/config/targets`. If not, copy and paste the "TEMPLATE" folder and rename it to have the module's name (as it appears in the `ssmods` folder). Then, do a find-and-replace from "TEMPLATE" to the module's name for every file in the folder (and its sub-folders). In `cmd_tlm/shared_cmd.txt`, change `expmod` from 0 to the module ID as it appears in [`systeminfo.h`](https://github.com/UWCubeSat/DubSat1/blob/develop/src/dsbase/interfaces/systeminfo.h).
 
 You should now be able to launch COSMOS again and see your target in the list of interfaces.
 
