@@ -1,11 +1,14 @@
-# DubSat1 CAN Wrapper Interface 
+# DubSat1 CAN Wrapper and Interface 
 This package allows communication over the CAN bus on DUBSAT1 in an un-intimidating manner.
 
-## Description
-A C library for interacting with CAN packets in an abstract manner.
+## Intro
+
+On Huskyast-1, we built our own protocol on top of CAN to help us categorize our packets between our nodes, our radio, and the ground. The protocol manages arbitration, helps with categorizing and filtering, how the data payloads are implemented, adds a c library for easily adding packets, and formalizes how we keep track of packets we intend to send.
+
+We built a C library for interacting with CAN packets in an abstract manner.
 
 ## Schema
-The documentation for the values used for the CAN packets under this schema is available here: https://bit.ly/2qzM1VX
+We've built more meaning into the CAN IDs, to encode extra information in the ID field of the packet, as well as structured the data in the payloads of the packets. The documentation for the values used for the CAN packets under this schema is available here: https://bit.ly/2qzM1VX
 
 And the actual database containing the actual frames and signals in our protocol is in teams/cdh/CAN/CANDB-MASTER-DS1.dbc
 
@@ -21,6 +24,9 @@ ID Bits (Counting from LSB, inclusive)  | Description
 16-19         |  MSP Category: This categorizes packets for the purpose of MSP filtering.
 9-0           |  Abstract Packet ID: We assign these arbitrarily to packets.
 Others        |  Unused
+
+And an example of the ID of a packet being decoded:
+![Decoding a CAN ID](https://i.imgur.com/jmRNQFa.png)
 
 #### Priority Bits:
 CAN uses IDs for arbitration. If two packets are trying to be sent at the same time, the one with a lower id will win arbitration and get sent. The one with the higher ID will wait until the lower ID packet is done transmitting. We use the MSBs of the ID as a way to explicitly class which packets should have priority over other packets. Packets with an MSB of 0 will be accepted by all MSPs. RAHS packets will have an ID starting with 11111. Other priorities are defined frame-wise in the spreadsheet linked at the top.
