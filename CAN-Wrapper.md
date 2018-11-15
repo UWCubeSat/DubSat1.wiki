@@ -70,6 +70,9 @@ The script takes one argument, the DBC file to ingest (for our master DBC File, 
     // The callback function is a void function that takes a pointer to CANPacket.
     void callbackFunction(CANPacket *packet){
         // Do what you want with the packet.
+
+        // Try to handle the callback in the main loop.
+
         // If you need to decode a packet from a DBC File you can use the function decodePacketType().
         // More details on that are below.
     }
