@@ -51,6 +51,9 @@ if(packet->id == CAN_ID_CMD_ROLLCALL)
     }
 ```
 # Emory's Agglib
+
+### THE CAPACITY OF AN AGGLIB VECTOR IS 65535. IT WILL NOT PUSH VALUES TO THE AGGREGATE VECTOR AFTER THAT AND YOU MUST RESET.
+
 First include the library.
 ```C
 #include "core/agglib.h"
