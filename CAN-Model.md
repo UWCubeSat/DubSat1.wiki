@@ -15,7 +15,7 @@ When the board first boots, all three LEDs light in sequence, then display the v
 The first LED (light blue) signifies that the CAN Model is running.  It flashes at a visible frequency while the board is operational.  The second LED (yellow) lights flashes on when the board receives a rollcall command.  As of version 4, the third LED is not used.
 
 ## Virtual Power Domains
-Since the satellite has drastically different bus utilization when different power domains are enabled, the CAN model board has virtual power domains that can be enabled and disabled to recreate different satellite states.  Each virtual power domain is enabled by default, but may be disabled by pulling its associated GPIO pin to 3.3V.
+The CAN model board has virtual power domains that can be enabled and disabled to recreate different satellite states.  Each virtual power domain is enabled by default, but may be disabled by pulling its associated GPIO pin to 3.3V.
 
 | Virtual Power Domain | GPIO Pin |
 | -------------------- | -------- |
