@@ -14,7 +14,7 @@ This does not cover how to read CAN packets with COSMOS or how to write test scr
 
 First [install COSMOS](http://cosmosrb.com/docs/installation/).
 
-Install Ruby version 2.4.6-1 (Only versions prior to 2.5 work with the libraries in DS1Ops). The 'Ruby' file from this installation then needs to replace the 'Ruby' file in the COSMOS installation. The Path needs to be edited from the original installation location to the new location at 'COSMOS\Vendor\Ruby\bin'
+Install Ruby version 2.4.6-1 (Only versions prior to 2.5 work with the libraries in DS1Ops). The 'Ruby' file from this installation then needs to replace the 'Ruby' file in the COSMOS installation. The Path needs to be edited from the original installation location to the new location at `COSMOS\Vendor\Ruby\bin`
 
 Clone [DS1Ops](https://github.com/UWCubeSat/DS1Ops), our repo for DubSat1 integration and operations.
 
