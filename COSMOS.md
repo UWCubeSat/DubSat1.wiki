@@ -14,9 +14,16 @@ This does not cover how to read CAN packets with COSMOS or how to write test scr
 
 First [install COSMOS](http://cosmosrb.com/docs/installation/).
 
+Install Ruby version 2.4.6-1 (Only versions prior to 2.5 work with the libraries in DS1Ops). The 'Ruby' file from this installation then needs to replace the 'Ruby' file in the COSMOS installation. The Path needs to be edited from the original installation location to the new location at 'COSMOS\Vendor\Ruby\bin'
+
 Clone [DS1Ops](https://github.com/UWCubeSat/DS1Ops), our repo for DubSat1 integration and operations.
 
-At the command line, navigate to our project at `DS1Ops/COSMOS/flatsat` and use `bundle install` to ensure you have everything you need to run our COSMOS configuration. This may first require installing bundler (`gem install bundler`) or adding COSMOS to your environment variables. (This part of the wiki is incomplete. Yell at someone who knows COSMOS if you need help and please expand this section if you figure it out.)
+At the command line, navigate to our project at `DS1Ops/COSMOS/flatsat` and use `bundle install` to ensure you have everything you need to run our COSMOS configuration. This may first require installing bundler (`gem install bundler`) or adding COSMOS to your environment variables.
+## Connecting to HS1 Groundstation
+
+To connect to the current network, first connect to the Lab's network (ask someone in the lab for the password) and start the launcher in `DS1Ops/COSMOS/flatsat`
+
+Open the Telemetry and Command Server tab and COSMOS should connect to the network
 
 ## Reading telemetry
 
