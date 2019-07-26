@@ -31,7 +31,9 @@ This section describes how to read backchannel telemetry from a demo target call
 
 Git checkout the "template" branch of the DS1Ops repository.
 
-Connect a MSP430 launchpad to your computer. COSMOS will need to know what COM port the MSP430 uses. On Windows, use Device Manager to find the MSP430's Application COM port. Then, open the target's command and telemetry server configuration file, `DS1Ops/COSMOS/flatsat/config/targets/TEMPLATE/cmd_tlm_server.txt`, and update the two instances of `COM##` to the port you found. Also find the system config file at `DS1Ops\COSMOS\flatsat\config\system` and edit the file to only declare TEMPLATE and SYSTEM as targets by replacing `AUTO_DECLARE_TARGETS` with `DECLARE_TARGET TEMPLATE` `DECLARE_TARGET SYSTEM`.
+Connect a MSP430 launchpad to your computer. COSMOS will need to know what COM port the MSP430 uses. On Windows, use Device Manager to find the MSP430's Application COM port. Then, open the target's command and telemetry server configuration file, `DS1Ops/COSMOS/flatsat/config/targets/TEMPLATE/cmd_tlm_server.txt`, and update the two instances of `COM##` to the port you found.
+
+Also find the system config file at `DS1Ops\COSMOS\flatsat\config\system` and edit the file to only declare TEMPLATE and SYSTEM as targets by replacing `AUTO_DECLARE_TARGETS` with `DECLARE_TARGET TEMPLATE` `DECLARE_TARGET SYSTEM`.
 
 Deploy and run the project `Dubsat1/src/devmods/cosmos_client_test2` to the launchpad. It should start producing telemetry which you can confirm by observing the serial traffic using a tool like PuTTY, though you would only see binary data.
 
